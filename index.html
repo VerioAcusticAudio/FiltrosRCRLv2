@@ -1,0 +1,166 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Filtros Pasivos de Primer Orden — RC / RL</title><script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.35.3/plotly.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script><script>if(typeof Plotly==='undefined'){document.write('<script src="https://cdn.plot.ly/plotly-2.27.0.min.js"><\/script>')}</script><link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"><style>:root{--cr:#FAF6F1;--cd:#F0EBE3;--wh:#FFFFFF;--te:#C4704B;--tl:#D4886A;--td:#A45A3A;--sg:#8B9D77;--sl:#A8B898;--sd:#6B7D5A;--bu:#7A2E3B;--bl:#9A4E5B;--bd:#5A1E2B;--ch:#2D2D2D;--cl:#4A4A4A;--tp:#2D2D2D;--ts:#6B6B6B;--tm:#999999;--br:#E0D8CE;--brl:#EDE8E0;--ss:0 1px 3px rgba(0,0,0,0.06);--sm:0 4px 12px rgba(0,0,0,0.08);--sL:0 8px 24px rgba(0,0,0,0.12);--rs:6px;--rm:10px;--rl:14px;--fs:'DM Sans',sans-serif;--fm:'JetBrains Mono',monospace}*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}body{background:var(--cr);color:var(--tp);font-family:var(--fs);font-size:14px;line-height:1.5;overflow:hidden;height:100vh}::-webkit-scrollbar{width:7px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--br);border-radius:4px}::-webkit-scrollbar-thumb:hover{background:var(--tm)}._H{height:56px;background:var(--ch);display:flex;align-items:center;padding:0 24px;position:sticky;top:0;z-index:100;box-shadow:var(--sL);gap:12px}._L{width:28px;height:28px;background:var(--te);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:white;flex-shrink:0}._T{color:white;font-size:18px;font-weight:600;letter-spacing:-0.3px}._V{color:white;font-size:13px;font-weight:300;opacity:0.6}._TB{display:flex;align-items:center;gap:6px;padding:12px 24px;background:var(--wh);border-bottom:1px solid var(--br)}._t{padding:6px 14px;font-size:13px;font-weight:500;border:1.5px solid var(--br);border-radius:var(--rs);background:var(--wh);cursor:pointer;transition:all 0.2s;font-family:var(--fs);color:var(--tp)}._t:hover:not(.active){border-color:var(--ch)}._t.active{background:var(--ch);color:var(--wh);border-color:var(--ch)}._AL{display:grid;grid-template-columns:370px 1fr;height:calc(100vh - 56px - 49px)}._S{background:var(--wh);border-right:1px solid var(--br);overflow-y:auto;max-height:100%;display:flex;flex-direction:column}._SS{padding:16px;border-bottom:1px solid var(--brl)}._ST{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:var(--tm);margin-bottom:12px}._SU{font-size:12px;color:var(--tm);margin-top:-8px;margin-bottom:14px}._FG{margin-bottom:12px}._FL{display:block;font-size:13px;font-weight:500;color:var(--ts);margin-bottom:5px}._IR{display:flex;gap:8px}input[type="number"]{flex:1;border:1.5px solid var(--br);border-radius:4px;padding:8px 10px;font-family:var(--fm);font-size:13px;background:var(--cr);color:var(--tp);transition:all 0.2s;min-width:0}input[type="number"]:focus{outline:none;border-color:var(--te);background:var(--wh)}select{border:1.5px solid var(--br);border-radius:4px;padding:8px 10px;font-family:var(--fs);font-size:13px;background:var(--cr);color:var(--tp);cursor:pointer;transition:all 0.2s;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236B6B6B' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 8px center;padding-right:28px;min-width:80px}select:focus{outline:none;border-color:var(--te);background-color:var(--wh)}._B{font-family:var(--fs);font-size:13px;font-weight:500;padding:10px 16px;border:none;border-radius:var(--rs);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:all 0.2s;white-space:nowrap;width:100%}._BP{background:var(--te);color:white}._BP:hover{background:var(--td)}._BP:active{transform:scale(0.98)}._BO{background:transparent;color:var(--tp);border:1.5px solid var(--br)}._BO:hover{border-color:var(--ch);background:var(--cd)}._BS{padding:5px 10px;font-size:12px}._RC{background:var(--wh);border:1px solid var(--br);border-radius:var(--rm);padding:16px;box-shadow:var(--ss);text-align:center}._RL{font-size:11px;font-weight:600;letter-spacing:0.4px;color:var(--tm);margin-bottom:6px}._RV{font-family:var(--fm);font-size:22px;font-weight:600;color:var(--te)}._RS{font-size:12px;color:var(--tm);margin-top:2px}._CB{background:var(--cr);border:1px solid var(--brl);border-radius:var(--rs);padding:16px;display:flex;align-items:center;justify-content:center;min-height:100px}._CB svg{max-width:100%;height:auto}._MC{padding:20px;overflow-y:auto;max-height:100%;display:flex;flex-direction:column}._CC{background:var(--wh);border:1px solid var(--br);border-radius:var(--rl);box-shadow:var(--ss);flex:1;min-height:400px;display:flex;flex-direction:column;overflow:hidden}._CH{padding:14px 20px;border-bottom:1px solid var(--brl);display:flex;align-items:center;justify-content:space-between}._CT{font-size:16px;font-weight:600}._CA{display:flex;gap:8px}#plotDiv{flex:1;min-height:350px}._CG{display:none}._CG.visible{display:block}@media (max-width:900px){._AL{grid-template-columns:1fr}._S{max-height:none;border-right:none;border-bottom:1px solid var(--br)}}@keyframes fadeIn{from{opacity:0}to{opacity:1}}._SS{animation:fadeIn 0.3s ease}</style></head><body><header class="_H"><div class="_L">V</div><span class="_T">Filtros Pasivos de Primer Orden</span><span class="_V">RC / RL</span></header><nav class="_TB"><button class="_t active" data-tab="rclow" onclick="_d('rclow')">RC Pasa-Bajos</button><button class="_t" data-tab="rchigh" onclick="_d('rchigh')">RC Pasa-Altos</button><button class="_t" data-tab="rllow" onclick="_d('rllow')">RL Pasa-Bajos</button><button class="_t" data-tab="rlhigh" onclick="_d('rlhigh')">RL Pasa-Altos</button></nav><div class="_AL"><aside class="_S"><div class="_SS"><div class="_ST" id="config-title">Configuración Filtro RC</div><p class="_SU">Ingresa los valores de cada componente</p><div class="_FG"><label class="_FL">Resistencia (R)</label><div class="_IR"><input type="number" id="inputR" value="10" placeholder="10"><select id="unitR"><option value="1">Ω</option><option value="1000" selected>kΩ</option><option value="1000000">MΩ</option></select></div></div><div class="_FG _CG visible" id="groupC"><label class="_FL">Capacitancia (C)</label><div class="_IR"><input type="number" id="inputC" value="100" placeholder="100"><select id="unitC"><option value="1e-3">mF</option><option value="1e-6">µF</option><option value="1e-9" selected>nF</option><option value="1e-12">pF</option></select></div></div><div class="_FG _CG" id="groupL"><label class="_FL">Inductancia (L)</label><div class="_IR"><input type="number" id="inputL" placeholder="10" value="10"><select id="unitL"><option value="1">H</option><option value="1e-3" selected>mH</option><option value="1e-6">µH</option></select></div></div><button class="_B _BP" onclick="_e()" style="margin-top: 6px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> Calcular y Graficar </button></div><div class="_SS"><div class="_ST">Resultado</div><div class="_RC"><div class="_RL">Frecuencia de Corte (−3 dB)</div><div class="_RV" id="fc-result">— Hz</div></div></div><div class="_SS"><div class="_ST">Circuito</div><div class="_CB" id="circuitDiagram"></div></div></aside><main class="_MC"><div class="_CC"><div class="_CH"><span class="_CT">Diagrama de Bode</span><div class="_CA"><button class="_B _BO _BS" onclick="_h()"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Guardar PNG </button></div></div><div id="plotDiv"></div></div></main></div><script>let _a='rc';
+let _b='low';
+const _C={
+rclow: `<svg viewBox="0 0 280 120" width="250" fill="none" xmlns="http://www.w3.org/2000/svg"><text x="10" y="16" font-family="DM Sans" font-size="11" fill="#999" font-weight="600" letter-spacing="0.4">RC PASA-BAJOS</text><line x1="20" y1="45" x2="60" y2="45" stroke="#2D2D2D" stroke-width="1.5"/><rect x="60" y="35" width="60" height="20" rx="3" fill="none" stroke="#C4704B" stroke-width="1.5"/><text x="90" y="49" font-family="JetBrains Mono" font-size="10" fill="#C4704B" text-anchor="middle">R</text><line x1="120" y1="45" x2="170" y2="45" stroke="#2D2D2D" stroke-width="1.5"/><line x1="170" y1="45" x2="170" y2="55" stroke="#2D2D2D" stroke-width="1.5"/><line x1="158" y1="55" x2="182" y2="55" stroke="#8B9D77" stroke-width="1.5"/><line x1="158" y1="62" x2="182" y2="62" stroke="#8B9D77" stroke-width="1.5"/><text x="170" y="78" font-family="JetBrains Mono" font-size="10" fill="#8B9D77" text-anchor="middle">C</text><line x1="170" y1="62" x2="170" y2="90" stroke="#2D2D2D" stroke-width="1.5"/><line x1="20" y1="90" x2="170" y2="90" stroke="#2D2D2D" stroke-width="1.5"/><line x1="170" y1="45" x2="250" y2="45" stroke="#2D2D2D" stroke-width="1.5"/><line x1="170" y1="90" x2="250" y2="90" stroke="#2D2D2D" stroke-width="1.5"/><text x="14" y="50" font-family="DM Sans" font-size="9" fill="#999">Vi</text><text x="252" y="50" font-family="DM Sans" font-size="9" fill="#999">Vo</text><circle cx="170" cy="45" r="2.5" fill="#2D2D2D"/><circle cx="170" cy="90" r="2.5" fill="#2D2D2D"/></svg>`,
+rchigh: `<svg viewBox="0 0 280 120" width="250" fill="none" xmlns="http://www.w3.org/2000/svg"><text x="10" y="16" font-family="DM Sans" font-size="11" fill="#999" font-weight="600" letter-spacing="0.4">RC PASA-ALTOS</text><line x1="20" y1="45" x2="55" y2="45" stroke="#2D2D2D" stroke-width="1.5"/><line x1="55" y1="35" x2="55" y2="55" stroke="#8B9D77" stroke-width="1.5"/><line x1="65" y1="35" x2="65" y2="55" stroke="#8B9D77" stroke-width="1.5"/><text x="60" y="30" font-family="JetBrains Mono" font-size="10" fill="#8B9D77" text-anchor="middle">C</text><line x1="65" y1="45" x2="170" y2="45" stroke="#2D2D2D" stroke-width="1.5"/><line x1="170" y1="45" x2="170" y2="55" stroke="#2D2D2D" stroke-width="1.5"/><rect x="160" y="55" width="20" height="35" rx="3" fill="none" stroke="#C4704B" stroke-width="1.5"/><text x="170" y="76" font-family="JetBrains Mono" font-size="10" fill="#C4704B" text-anchor="middle" transform="rotate(-90 170 76)">R</text><line x1="170" y1="90" x2="170" y2="100" stroke="#2D2D2D" stroke-width="1.5"/><line x1="20" y1="100" x2="170" y2="100" stroke="#2D2D2D" stroke-width="1.5"/><line x1="170" y1="45" x2="250" y2="45" stroke="#2D2D2D" stroke-width="1.5"/><line x1="170" y1="100" x2="250" y2="100" stroke="#2D2D2D" stroke-width="1.5"/><text x="14" y="50" font-family="DM Sans" font-size="9" fill="#999">Vi</text><text x="252" y="50" font-family="DM Sans" font-size="9" fill="#999">Vo</text><circle cx="170" cy="45" r="2.5" fill="#2D2D2D"/><circle cx="170" cy="100" r="2.5" fill="#2D2D2D"/></svg>`,
+rllow: `<svg viewBox="0 0 280 120" width="250" fill="none" xmlns="http://www.w3.org/2000/svg"><text x="10" y="16" font-family="DM Sans" font-size="11" fill="#999" font-weight="600" letter-spacing="0.4">RL PASA-BAJOS</text><line x1="20" y1="45" x2="60" y2="45" stroke="#2D2D2D" stroke-width="1.5"/><path d="M60 45 Q67 35 74 45 Q81 55 88 45 Q95 35 102 45 Q109 55 116 45" stroke="#8B9D77" stroke-width="1.5" fill="none"/><text x="88" y="32" font-family="JetBrains Mono" font-size="10" fill="#8B9D77" text-anchor="middle">L</text><line x1="116" y1="45" x2="170" y2="45" stroke="#2D2D2D" stroke-width="1.5"/><line x1="170" y1="45" x2="170" y2="55" stroke="#2D2D2D" stroke-width="1.5"/><rect x="160" y="55" width="20" height="35" rx="3" fill="none" stroke="#C4704B" stroke-width="1.5"/><text x="170" y="76" font-family="JetBrains Mono" font-size="10" fill="#C4704B" text-anchor="middle" transform="rotate(-90 170 76)">R</text><line x1="170" y1="90" x2="170" y2="100" stroke="#2D2D2D" stroke-width="1.5"/><line x1="20" y1="100" x2="170" y2="100" stroke="#2D2D2D" stroke-width="1.5"/><line x1="170" y1="45" x2="250" y2="45" stroke="#2D2D2D" stroke-width="1.5"/><line x1="170" y1="100" x2="250" y2="100" stroke="#2D2D2D" stroke-width="1.5"/><text x="14" y="50" font-family="DM Sans" font-size="9" fill="#999">Vi</text><text x="252" y="50" font-family="DM Sans" font-size="9" fill="#999">Vo</text><circle cx="170" cy="45" r="2.5" fill="#2D2D2D"/><circle cx="170" cy="100" r="2.5" fill="#2D2D2D"/></svg>`,
+rlhigh: `<svg viewBox="0 0 280 120" width="250" fill="none" xmlns="http://www.w3.org/2000/svg"><text x="10" y="16" font-family="DM Sans" font-size="11" fill="#999" font-weight="600" letter-spacing="0.4">RL PASA-ALTOS</text><line x1="20" y1="45" x2="60" y2="45" stroke="#2D2D2D" stroke-width="1.5"/><rect x="60" y="35" width="60" height="20" rx="3" fill="none" stroke="#C4704B" stroke-width="1.5"/><text x="90" y="49" font-family="JetBrains Mono" font-size="10" fill="#C4704B" text-anchor="middle">R</text><line x1="120" y1="45" x2="170" y2="45" stroke="#2D2D2D" stroke-width="1.5"/><line x1="170" y1="45" x2="170" y2="50" stroke="#2D2D2D" stroke-width="1.5"/><path d="M170 50 Q160 57 170 64 Q180 71 170 78 Q160 85 170 92" stroke="#8B9D77" stroke-width="1.5" fill="none"/><text x="185" y="74" font-family="JetBrains Mono" font-size="10" fill="#8B9D77">L</text><line x1="170" y1="92" x2="170" y2="100" stroke="#2D2D2D" stroke-width="1.5"/><line x1="20" y1="100" x2="170" y2="100" stroke="#2D2D2D" stroke-width="1.5"/><line x1="170" y1="45" x2="250" y2="45" stroke="#2D2D2D" stroke-width="1.5"/><line x1="170" y1="100" x2="250" y2="100" stroke="#2D2D2D" stroke-width="1.5"/><text x="14" y="50" font-family="DM Sans" font-size="9" fill="#999">Vi</text><text x="252" y="50" font-family="DM Sans" font-size="9" fill="#999">Vo</text><circle cx="170" cy="45" r="2.5" fill="#2D2D2D"/><circle cx="170" cy="100" r="2.5" fill="#2D2D2D"/></svg>`
+};
+function _d(_r) {
+document.querySelectorAll('._t').forEach(b=> b.classList.remove('active'));
+document.querySelector(`[data-tab="${_r}"]`).classList.add('active');
+const map={
+rclow:  ['rc', 'low'],
+rchigh: ['rc', 'high'],
+rllow:  ['rl', 'low'],
+rlhigh: ['rl', 'high']
+};
+const [_s, _u]=map[_r];
+_a=_s;
+_b=_u;
+const _q={ rc: 'Configuración Filtro RC', rl: 'Configuración Filtro RL' };
+document.getElementById('config-title').textContent=_q[_s];
+document.getElementById('groupC').classList.toggle('visible', _s==='rc');
+document.getElementById('groupL').classList.toggle('visible', _s==='rl');
+document.getElementById('circuitDiagram').innerHTML=_C[_r]||'';
+_e();
+}
+function _e() {
+const _v=parseFloat(document.getElementById('inputR').value);
+const _w=parseFloat(document.getElementById('unitR').value);
+const R=(isNaN(_v)||_v<=0)?null : _v * _w;
+let C=null, L=null;
+if (_a==='rc') {
+const _x=parseFloat(document.getElementById('inputC').value);
+const _y=parseFloat(document.getElementById('unitC').value);
+C=(isNaN(_x)||_x<=0)?null : _x * _y;
+} else {
+const _z=parseFloat(document.getElementById('inputL').value);
+const _A=parseFloat(document.getElementById('unitL').value);
+L=(isNaN(_z)||_z<=0)?null : _z * _A;
+}
+if (!R||(_a==='rc'&&!C)||(_a==='rl'&&!L)) return;
+let tau=0;
+if (_a==='rc') tau=R * C;
+else tau=L / R;
+const fc=1 / (2 * Math.PI * tau);
+_f(fc);
+const _k=Math.log10(fc) - 2.5;
+const _l=Math.log10(fc) + 2.5;
+const _F=500;
+const _D=[], _E=[], _m=[];
+for (let i=0; i<=_F; i++) {
+const f=Math.pow(10, _k + (_l - _k) * i / _F);
+const _G=2 * Math.PI * f * tau;
+_D.push(f);
+const _o=Math.sqrt(1 + _G * _G);
+let _p, _n;
+if (_b==='low') {
+_p=1 / _o;
+_n=-Math.atan(_G);
+} else {
+_p=_G / _o;
+_n=(Math.PI / 2) - Math.atan(_G);
+}
+_E.push(20 * Math.log10(_p));
+_m.push(_n * (180 / Math.PI));
+}
+_g(_D, _E, _m, fc);
+}
+function _f(fc) {
+const el=document.getElementById('fc-result');
+if (fc>=1e9) el.innerText=(fc / 1e9).toFixed(1) + ' GHz';
+else if (fc>=1e6) el.innerText=(fc / 1e6).toFixed(1) + ' MHz';
+else if (fc>=1e3) el.innerText=(fc / 1e3).toFixed(1) + ' kHz';
+else el.innerText=fc.toFixed(1) + ' Hz';
+}
+function _g(_D, mags, phases, fc) {
+const _i={
+x: _D, y: mags,
+name: 'Ganancia (dB)',
+type: 'scatter', mode: 'lines',
+line: { color: '#8B9D77', width: 2.5 }
+};
+const _j={
+x: _D, y: phases,
+name: 'Fase (°)',
+yaxis: 'y2',
+type: 'scatter', mode: 'lines',
+line: { color: '#6B7B96', width: 2, dash: 'dot' }
+};
+const layout={
+autosize: true,
+margin: { t: 20, r: 75, b: 50, l: 65 },
+showlegend: true,
+legend: {
+x: 1, xanchor: 'right', y: 1, orientation: 'h',
+font: { family: 'DM Sans', size: 11, color: '#2D2D2D' },
+bgcolor: 'rgba(255,255,255,0.9)',
+bordercolor: '#E0D8CE', borderwidth: 1
+},
+plot_bgcolor: '#FFFFFF',
+paper_bgcolor: '#FFFFFF',
+xaxis: {
+type: 'log',
+title: { text: 'Frecuencia (Hz)', font: { family: 'DM Sans', size: 13, color: '#6B6B6B' } },
+showgrid: true, gridcolor: '#EDE8E0', gridwidth: 1,
+linecolor: '#E0D8CE', zeroline: false,
+tickfont: { family: 'JetBrains Mono', size: 11, color: '#999999' },
+minor: { showgrid: true, gridcolor: '#F5F0EA', gridwidth: 0.5 }
+},
+yaxis: {
+title: { text: 'Ganancia (dB)', font: { family: 'DM Sans', size: 13, color: '#6B6B6B' } },
+showgrid: true, gridcolor: '#EDE8E0', gridwidth: 1,
+linecolor: '#E0D8CE', zeroline: false,
+tickfont: { family: 'JetBrains Mono', size: 11, color: '#999999' }
+},
+yaxis2: {
+title: { text: 'Fase (°)', font: { family: 'DM Sans', size: 13, color: '#6B6B6B' } },
+overlaying: 'y', side: 'right',
+showgrid: false, zeroline: false, linecolor: '#E0D8CE',
+tickfont: { family: 'JetBrains Mono', size: 11, color: '#999999' }
+},
+shapes: [
+{
+type: 'line', x0: fc, x1: fc, y0: 0, y1: 1, yref: 'paper',
+line: { color: '#C4704B', width: 1.5, dash: 'dash' }
+},
+{
+type: 'line', x0: 0, x1: 1, xref: 'paper', y0: -3, y1: -3,
+line: { color: '#D4886A', width: 1, dash: 'dot' }
+}
+],
+annotations: [{
+x: Math.log10(fc), y: -3, xref: 'x', yref: 'y',
+text: 'f<sub>c</sub> (−3 dB)',
+showarrow: true, arrowhead: 2, ax: 40, ay: -25,
+font: { family: 'DM Sans', color: '#C4704B', size: 12 },
+arrowcolor: '#C4704B'
+}],
+font: { family: 'DM Sans' }
+};
+Plotly.newPlot('plotDiv', [_j, _i], layout, {
+responsive: true, displayModeBar: false
+});
+}
+function _h() {
+Plotly.downloadImage('plotDiv', {
+format: 'png', width: 1400, height: 800, scale: 2,
+filename: `Filtro_${_a.toUpperCase()}_${_b}`
+});
+}
+document.addEventListener('DOMContentLoaded', ()=> {
+if (typeof Plotly==='undefined') {
+document.getElementById('plotDiv').innerHTML=`<div style="display:flex;align-items:center;justify-content:center;height:100%;flex-direction:column;gap:12px;padding:40px;text-align:center;"><div style="font-size:48px;opacity:0.3;">📊</div><div style="font-size:16px;font-weight:500;color:var(--ts);">No se pudo cargar Plotly.js</div><div style="font-size:13px;color:var(--tm);">Verifica tu conexión a internet y recarga.</div><button class="_B _BP" onclick="location.reload()" style="width:auto;margin-top:8px;">Reintentar</button></div>`;
+return;
+}
+document.getElementById('circuitDiagram').innerHTML=_C.rclow;
+['inputR', 'unitR', 'inputC', 'unitC', 'inputL', 'unitL'].forEach(id=> {
+const el=document.getElementById(id);
+el.addEventListener('input', _e);
+el.addEventListener('change', _e);
+});
+_e();
+window.addEventListener('resize', ()=> Plotly.Plots.resize('plotDiv'));
+new ResizeObserver(()=> Plotly.Plots.resize('plotDiv')).observe(document.querySelector('._CC'));
+});</script></body></html>
